@@ -17,8 +17,8 @@ These rules hold for every code change. The sections after them are the procedur
    earlier in the session, and call it. Copies that must change together, such as a
    message two endpoints send, live in one place. Text that only happens to match, such as
    two error strings, stays where it is. Code used once stays inline.
-5. **Errors.** Validate data where it enters from outside the repo: HTTP requests, the
-   identity provider, Postgres, config, and in `ui/` user input and API responses. Return
+5. **Errors.** Validate data where it enters from outside the repo: requests, external
+   services, the database, config, user input and API responses. Return
    or wrap every other error. Do not swallow it, log and continue, or turn it into a
    default value, unless the user asked for that fallback.
 6. **Comments.** Write none by default. A comment is one short line on a non-obvious why.
@@ -37,7 +37,7 @@ your change made dead.
 
 1. Write the scope in one line: the behaviour the task changes and the files it touches.
 2. Look for code that already does part of the job. `git grep -n` the task's nouns and
-   verbs, and list the package's functions (`go doc -short ./internal/pricing`). Reuse
+   verbs, and list the package's functions (in Go, `go doc -short ./<package>`). Reuse
    what fits.
 
 ## When you remove or replace code
@@ -66,8 +66,8 @@ The result reads as if the removed thing had never existed:
    user asked, and that a test covers that path.
 3. After a removal, `git grep -niE` every name and phrase of the removed thing. Each hit
    goes, or is the surviving concept under its own name.
-4. Run `make lint` (its `unused` linter finds unexported dead code). For an exported name,
-   `git grep` its callers. UI: `make ui-lint ui-test`.
+4. Run the linters and tests the repository's AGENTS.md names. For an exported name,
+   `git grep` its callers.
 5. List your added comments and history words, and fix every hit:
 
    ```bash

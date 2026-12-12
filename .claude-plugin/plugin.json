@@ -1,0 +1,4 @@
+{
+  "name": "clean-code",
+  "description": "Rules and procedure for every code change: scope, YAGNI, KISS, DRY, errors, comments, removals and tests."
+}
