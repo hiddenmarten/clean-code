@@ -68,3 +68,4 @@ The result reads as if the removed thing had never existed:
 | "Copying the message is simpler than sharing it." | The copies drift apart. Keep one. |
 | "Fall back to a default so the request still succeeds." | That hides the failure. Return the error unless the user asked for the fallback. |
 | "Keep the old path as a fallback in case the new one fails." | The user asked to replace it. A fallback needs their request. |
+| "The reviewer wants backward compatibility or a fallback." | A reviewer is not the user. Add a shim or fallback only when the user asked for one. |
