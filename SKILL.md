@@ -5,8 +5,29 @@ description: Use when writing, changing, refactoring, replacing or removing code
 
 # Clean code
 
-The Code rules in `AGENTS.md` (scope, YAGNI, KISS, DRY, errors, comments, removals,
-tests, done) hold for every change. This skill is the procedure that applies them.
+These rules hold for every code change. The sections after them are the procedure.
+
+1. **Scope.** Change only what the task needs. Do not refactor, rename or reformat code
+   outside it; name what you noticed in your report instead.
+2. **YAGNI.** Add no option, parameter, setting, header, field, interface or file the task
+   does not need. Offer useful extras as suggestions at the end of your report.
+3. **KISS.** Take the plainest correct design: a function before a type, a type before an
+   interface, the standard library before a new dependency.
+4. **DRY.** Before writing a helper, search the repo for one, including code written
+   earlier in the session, and call it. Copies that must change together, such as a
+   message two endpoints send, live in one place. Text that only happens to match, such as
+   two error strings, stays where it is. Code used once stays inline.
+5. **Errors.** Validate data where it enters from outside the repo: HTTP requests, the
+   identity provider, Postgres, config, and in `ui/` user input and API responses. Return
+   or wrap every other error. Do not swallow it, log and continue, or turn it into a
+   default value, unless the user asked for that fallback.
+6. **Comments.** Write none by default. A comment is one short line on a non-obvious why.
+   It never mentions the task, the plan, the change or what the code used to do.
+7. **Removals.** Delete everything the change made dead: code, names, tests, config and
+   docs. Nothing keeps the old path reachable. The steps are below.
+8. **Tests.** Tests for the behaviour you add or change are part of the task.
+9. **Done.** When everything you were asked to do is done and checked, stop and report.
+   When you run a plan, that is after its last task.
 
 You own this code and will maintain every line the change leaves. Judge the result, not
 the diff: a rule like "keep diffs minimal" limits what you add, and never protects what
